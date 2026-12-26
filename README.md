@@ -1,81 +1,41 @@
 # community-payloads
 
-Community-maintained, declarative client imitation payloads for LxBox.
-
-The repository is intentionally data-only: a payload describes what headers,
-deeplink schemes, name filter, and DPI preset reference to use. It contains no
-executable code and cannot override the target subscription URL.
-
-## Repository layout
+Community-maintained subscription adapters for LxBox. Each adapter describes HTTP
+headers and the deeplink schemes it can handle. An adapter cannot set a subscription
+URL, run code, filter servers by name, or apply network settings.
 
 | Path | Purpose |
 | --- | --- |
-| `schema.json` | Strict JSON Schema (draft 2020-12) for payload format v1 |
-| `payloads/<id>.json` | One payload per file |
-| `index.json` | Generated catalog of all payloads (built on merge to `main`) |
-| `.github/workflows/validate.yml` | CI validation for PRs and index build for `main` |
+| `schema.json` | JSON Schema 2020-12 for adapter format v1 |
+| `payloads/<id>.json` | One adapter per file, with an ID matching its filename |
+| `scripts/validate.py` | Validates the schema and source adapters |
+| `scripts/build_index.py` | Builds a deterministic catalog with full adapters |
 
-## Payload format (v1)
+## Catalog
 
-All fields are required. Unknown fields are rejected.
+After a change reaches `main`, CI publishes `bundle.json` to the `dist` branch.
+It contains `schema_version` and a `payloads` array with the full adapter objects.
+The app can fetch it in one request. Authors submit changes to the source files.
 
-```json
-{
-  "schema_version": 1,
-  "id": "happ-android",
-  "name": "Happ for Android",
-  "author": "community",
-  "version": "1.0.0",
-  "deeplink_schemes": ["happ"],
-  "request": {
-    "headers": {
-      "User-Agent": "Happ/3.8.0/android",
-      "x-hwid": "{{hwid_md5_32}}",
-      "x-device-os": "android",
-      "x-ver-os": "{{ver_os}}",
-      "x-device-model": "{{device_model}}"
-    }
-  },
-  "parser": {
-    "exclude_name_regex": "^(?:VPN|ADS|SPAM|EXPIRE).*$"
-  },
-  "dpi_preset_ref": "happ-android-v1"
-}
-```
+- [GitHub download](https://raw.githubusercontent.com/quiitar/community-payloads/dist/bundle.json)
+- [jsDelivr mirror](https://cdn.jsdelivr.net/gh/quiitar/community-payloads@dist/bundle.json)
 
-### Fields
+## Request headers
 
-- `schema_version` — always `1`.
-- `id` — globally unique lowercase identifier (`^[a-z0-9][a-z0-9._-]{2,63}$`).
-- `name`, `author` — human-readable metadata; `version` is `MAJOR.MINOR.PATCH`.
-- `deeplink_schemes` — non-empty list of URI schemes (identifiers, not URLs).
-- `request.headers` — allowlisted header names only (for example `User-Agent`,
-  `x-hwid`, `x-device-os`, `x-ver-os`, `x-device-model`). Values may contain
-  static text and whitelisted placeholders only. Colons/URLs are rejected, and
-  `Host` or subscription-target headers cannot be set.
-- `parser.exclude_name_regex` — regular expression for excluding server names,
-  or `null`. CI verifies that it compiles.
-- `dpi_preset_ref` — identifier of a built-in DPI preset. Never a URL, path, or
-  command.
+Templates are limited to `User-Agent`, `x-hwid`, `x-device-os`, `x-ver-os`,
+and `x-device-model`. The available placeholders are
+`{{app_version}}`, `{{app_build}}`, `{{device_model}}`, `{{device_os}}`,
+`{{ver_os}}`, `{{android_ver}}`, `{{locale}}`, `{{timezone}}`,
+`{{hwid_md5_32}}`, and `{{hwid_uuid}}`.
 
-### Safe placeholders
+Both HWID placeholders return the stored identifier verbatim. Version 1 requires
+`parser.exclude_name_regex` to be null, so valid servers are imported independently
+of their names. The optional `dpi_preset_ref` field is legacy metadata.
 
-Only these placeholders are accepted, and only inside header values:
-
-`{{app_version}}`, `{{app_build}}`, `{{hwid_md5_32}}`, `{{device_os}}`,
-`{{ver_os}}`, `{{device_model}}`, `{{locale}}`, `{{timezone}}`.
-
-## Contributing
-
-1. Add or update `payloads/<id>.json`.
-2. Follow `.github/PULL_REQUEST_TEMPLATE.md`.
-3. Open a pull request. CI validates every payload against `schema.json`,
-   checks unique `id` values, and compiles every non-null regex.
-4. After merge to `main`, the workflow regenerates and commits `index.json`.
-
-Local validation:
+## Local validation
 
 ```bash
-python -m pip install jsonschema==4.23.0
-python scripts/validate.py
+python3 -m pip install jsonschema==4.23.0
+python3 scripts/validate.py
+python3 scripts/build_index.py
 ```

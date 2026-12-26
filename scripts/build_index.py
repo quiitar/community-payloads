@@ -1,44 +1,30 @@
 #!/usr/bin/env python3
-"""Build the deterministic index.json catalog from payloads/."""
+"""Build a deterministic, self-contained catalog from validated payloads."""
 
-from __future__ import annotations
-
+import argparse
 import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-PAYLOADS_DIR = ROOT / "payloads"
-INDEX_PATH = ROOT / "index.json"
+from jsonschema.exceptions import SchemaError
 
-INDEX_FIELDS = (
-    "id",
-    "name",
-    "author",
-    "version",
-    "deeplink_schemes",
-    "dpi_preset_ref",
-)
+from validate import MAX_BUNDLE_BYTES, ROOT, read_payloads
 
 
-def main() -> int:
-    entries = []
-    for path in sorted(PAYLOADS_DIR.glob("*.json")):
-        data = json.loads(path.read_text(encoding="utf-8"))
-        entry = {key: data[key] for key in INDEX_FIELDS}
-        entry["path"] = path.relative_to(ROOT).as_posix()
-        entries.append(entry)
-
-    entries.sort(key=lambda item: item["id"])
-    index = {
-        "schema_version": 1,
-        "payloads": entries,
-    }
-    INDEX_PATH.write_text(
-        json.dumps(index, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    print(f"Wrote {INDEX_PATH.relative_to(ROOT)} with {len(entries)} payload(s)")
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT / "bundle.json")
+    output = parser.parse_args().output
+    try:
+        catalog = {"schema_version": 1, "payloads": read_payloads()}
+        bundle = (json.dumps(catalog, ensure_ascii=False, indent=2) + "\n").encode()
+        if len(bundle) > MAX_BUNDLE_BYTES:
+            raise ValueError(f"catalog exceeds {MAX_BUNDLE_BYTES} bytes")
+        output.write_bytes(bundle)
+    except (OSError, SchemaError, ValueError) as error:
+        print(f"Build failed\n{error}", file=sys.stderr)
+        return 1
+    print(f"Wrote {output} with {len(catalog['payloads'])} payload(s)")
     return 0
 
 

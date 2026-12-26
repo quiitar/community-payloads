@@ -1,88 +1,70 @@
 #!/usr/bin/env python3
-"""Validate every payload in payloads/ against schema.json.
-
-Checks:
-  * JSON syntax;
-  * strict schema conformance (additionalProperties: false);
-  * unique payload ids;
-  * parser.exclude_name_regex compiles as a regular expression.
-"""
-
-from __future__ import annotations
+"""Validate the schema and every source payload."""
 
 import json
-import re
 import sys
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
+from jsonschema.exceptions import SchemaError
 
 ROOT = Path(__file__).resolve().parent.parent
-SCHEMA_PATH = ROOT / "schema.json"
-PAYLOADS_DIR = ROOT / "payloads"
+MAX_PAYLOADS = 256
+MAX_PAYLOAD_BYTES = 16 * 1024
+MAX_BUNDLE_BYTES = 1024 * 1024
 
 
-def main() -> int:
-    errors: list[str] = []
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key {key!r}")
+        result[key] = value
+    return result
 
-    try:
-        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-        Draft202012Validator.check_schema(schema)
-    except Exception as exc:  # noqa: BLE001 - report any schema problem as a failure
-        print(f"ERROR: invalid schema.json: {exc}")
-        return 1
 
+def read_payloads():
+    schema = json.loads((ROOT / "schema.json").read_text(encoding="utf-8"),
+                        object_pairs_hook=unique_object)
+    Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema)
-    files = sorted(PAYLOADS_DIR.glob("*.json"))
-    if not files:
-        print("ERROR: no payload files found in payloads/")
-        return 1
+    files = sorted((ROOT / "payloads").glob("*.json"))
+    if not 1 <= len(files) <= MAX_PAYLOADS:
+        raise ValueError(f"expected between 1 and {MAX_PAYLOADS} payload files")
 
-    seen_ids: dict[str, Path] = {}
+    payloads = []
+    errors = []
     for path in files:
-        rel = path.relative_to(ROOT)
+        relative = path.relative_to(ROOT)
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as exc:
-            errors.append(f"{rel}: invalid JSON: {exc}")
-            continue
-
-        schema_errors = sorted(
-            validator.iter_errors(data),
-            key=lambda e: (list(e.absolute_path), e.message),
-        )
-        for err in schema_errors:
-            loc = ".".join(str(p) for p in err.absolute_path) or "<root>"
-            errors.append(f"{rel}: schema error at {loc}: {err.message}")
-
-        if isinstance(data, dict):
-            payload_id = data.get("id")
-            if isinstance(payload_id, str):
-                if payload_id in seen_ids:
-                    errors.append(
-                        f"{rel}: duplicate id '{payload_id}' "
-                        f"(already used in {seen_ids[payload_id]})"
-                    )
-                else:
-                    seen_ids[payload_id] = rel
-
-            parser = data.get("parser")
-            regex = parser.get("exclude_name_regex") if isinstance(parser, dict) else None
-            if isinstance(regex, str):
-                try:
-                    re.compile(regex)
-                except re.error as exc:
-                    errors.append(
-                        f"{rel}: parser.exclude_name_regex does not compile: {exc}"
-                    )
-
+            if path.stat().st_size > MAX_PAYLOAD_BYTES:
+                raise ValueError(f"file exceeds {MAX_PAYLOAD_BYTES} bytes")
+            payload = json.loads(path.read_text(encoding="utf-8"),
+                                 object_pairs_hook=unique_object)
+            violations = sorted(validator.iter_errors(payload), key=lambda error: error.json_path)
+            if violations:
+                errors.extend(f"{relative} {error.json_path}: {error.message}"
+                              for error in violations)
+                continue
+            if type(payload["schema_version"]) is not int:
+                raise ValueError("schema_version must use an integer JSON token")
+            if payload["id"] != path.stem:
+                raise ValueError("payload id must match its filename")
+            payloads.append(payload)
+        except (OSError, ValueError) as error:
+            errors.append(f"{relative}: {error}")
     if errors:
-        print("Validation failed:")
-        for err in errors:
-            print(f"  - {err}")
-        return 1
+        raise ValueError("\n".join(errors))
+    return payloads
 
-    print(f"OK: {len(files)} payload(s) validated against schema.json")
+
+def main():
+    try:
+        payloads = read_payloads()
+    except (OSError, SchemaError, ValueError) as error:
+        print(f"Validation failed\n{error}", file=sys.stderr)
+        return 1
+    print(f"OK: {len(payloads)} payload(s) validated against schema.json")
     return 0
 
 

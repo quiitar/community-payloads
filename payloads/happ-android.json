@@ -3,7 +3,7 @@
   "id": "happ-android",
   "name": "Happ for Android",
   "author": "community",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "deeplink_schemes": [
     "happ"
   ],
@@ -17,7 +17,7 @@
     }
   },
   "parser": {
-    "exclude_name_regex": "^(?:VPN|ADS|SPAM|EXPIRE).*$"
+    "exclude_name_regex": null
   },
   "dpi_preset_ref": "happ-android-v1"
 }

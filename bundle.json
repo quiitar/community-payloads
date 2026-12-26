@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "payloads": [
+    {
+      "schema_version": 1,
+      "id": "forward-vpn",
+      "name": "Forward VPN",
+      "author": "community",
+      "version": "1.0.0",
+      "deeplink_schemes": [
+        "happ"
+      ],
+      "request": {
+        "headers": {
+          "User-Agent": "Happ/3.8.0/android",
+          "x-hwid": "{{hwid_md5_32}}",
+          "x-device-os": "Android",
+          "x-ver-os": "{{android_ver}}",
+          "x-device-model": "{{device_model}}"
+        }
+      },
+      "parser": {
+        "exclude_name_regex": null
+      }
+    },
+    {
+      "schema_version": 1,
+      "id": "happ-android",
+      "name": "Happ for Android",
+      "author": "community",
+      "version": "1.0.1",
+      "deeplink_schemes": [
+        "happ"
+      ],
+      "request": {
+        "headers": {
+          "User-Agent": "Happ/3.8.0/android",
+          "x-hwid": "{{hwid_md5_32}}",
+          "x-device-os": "android",
+          "x-ver-os": "{{ver_os}}",
+          "x-device-model": "{{device_model}}"
+        }
+      },
+      "parser": {
+        "exclude_name_regex": null
+      },
+      "dpi_preset_ref": "happ-android-v1"
+    }
+  ]
+}

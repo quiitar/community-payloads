@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "payloads": [
+    {
+      "id": "happ-android",
+      "name": "Happ for Android",
+      "author": "community",
+      "version": "1.0.0",
+      "deeplink_schemes": [
+        "happ"
+      ],
+      "dpi_preset_ref": "happ-android-v1",
+      "path": "payloads/happ-android.json"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/quiitar/community-payloads/main/schema.json",
+  "title": "LxBox Community Payload v1",
+  "description": "Strict declarative description of a client imitation payload. Payloads contain no executable code, scripts, URLs, or subscription targets; they only describe allowed headers, deeplink schemes, name filtering, and a DPI preset reference.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "author",
+    "version",
+    "deeplink_schemes",
+    "request",
+    "parser",
+    "dpi_preset_ref"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "description": "Payload format version. Must be 1 for this schema."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,63}$",
+      "description": "Globally unique payload identifier (lowercase letters, digits, dot, underscore, hyphen)."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Human-readable payload name."
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Author or maintainer handle."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "description": "Payload version in MAJOR.MINOR.PATCH form."
+    },
+    "deeplink_schemes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9+.-]{1,31}$",
+        "description": "URI scheme recognized by the imitated client (for example, happ)."
+      },
+      "description": "Declarative list of deeplink URI schemes. Schemes are identifiers, not URLs."
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "headers"
+      ],
+      "properties": {
+        "headers": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 12,
+          "propertyNames": {
+            "enum": [
+              "User-Agent",
+              "Accept",
+              "Accept-Language",
+              "x-hwid",
+              "x-device-os",
+              "x-ver-os",
+              "x-device-model",
+              "x-device-id",
+              "x-app-version",
+              "x-requested-with"
+            ]
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^(?:[A-Za-z0-9 ._/,;()+=@-]|\\{\\{(?:app_version|app_build|hwid_md5_32|device_os|ver_os|device_model|locale|timezone)\\}\\})*$",
+            "description": "Static text and whitelisted placeholders only. Colons, URLs, control characters, and unknown placeholders are rejected."
+          },
+          "description": "Outgoing request headers. Only allowlisted header names are permitted, so payloads cannot override Host or the subscription target URL."
+        }
+      }
+    },
+    "parser": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exclude_name_regex"
+      ],
+      "properties": {
+        "exclude_name_regex": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 256,
+          "description": "Optional regular expression; matching server names are excluded. Must compile and must not contain inline script-like constructs; null means no exclusions."
+        }
+      }
+    },
+    "dpi_preset_ref": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$",
+      "description": "Reference to a built-in DPI preset identifier. Never a URL, file path, shell command, or inline script."
+    }
+  }
+}

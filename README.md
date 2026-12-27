@@ -1,6 +1,6 @@
 # community-payloads
 
-Community-maintained subscription adapters for LxBox. Each adapter describes HTTP
+Community-maintained subscription adapters for [MonetBox](https://github.com/quiitar/MonetBox). Each adapter describes HTTP
 headers and the deeplink schemes it can handle. An adapter cannot set a subscription
 URL, run code, filter servers by name, or apply network settings.
 

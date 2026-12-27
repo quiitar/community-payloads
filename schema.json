@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/quiitar/community-payloads/main/schema.json",
-  "title": "LxBox Community Payload v1",
+  "title": "MonetBox Community Payload v1",
   "description": "Declarative subscription request headers and deeplink schemes. Payloads cannot set subscription URLs, filter servers, run code, or change network settings.",
   "type": "object",
   "additionalProperties": false,

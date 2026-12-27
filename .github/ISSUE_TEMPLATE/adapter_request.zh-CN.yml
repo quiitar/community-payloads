@@ -1,0 +1,30 @@
+name: 申请适配器
+description: 申请支持订阅服务商或客户端请求配置。
+title: "[Adapter] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        此 Issue 为公开内容。请使用虚构数据描述订阅格式。
+        安全漏洞请通过 [MonetBox 安全策略](https://github.com/quiitar/MonetBox/security/policy) 中的渠道报告。
+  - type: input
+    id: provider
+    attributes:
+      label: 服务商或客户端
+      description: 如已知，请注明客户端版本。
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 预期的导入行为
+      description: 请描述链接协议、响应格式或必要的请求头名称。如果已尝试 MonetBox，请说明目前的行为。
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 公开报告
+      options:
+        - label: 我已移除订阅 URL、访问令牌、设备标识和私人日志。
+          required: true

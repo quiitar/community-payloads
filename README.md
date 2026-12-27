@@ -1,7 +1,7 @@
 <h1 align="center"><img src="docs/branding/readme-cover.png" width="100%" alt="Community Payloads"></h1>
 
 <p align="center"><strong>Community-maintained subscription adapters for <a href="https://github.com/quiitar/MonetBox">MonetBox</a>.</strong></p>
-<p align="center"><strong>English</strong> · <a href="README.ru.md">Русский</a></p>
+<p align="center"><strong>English</strong> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a></p>
 <p align="center">
   <a href="https://github.com/quiitar/community-payloads/actions/workflows/validate.yml"><img src="https://github.com/quiitar/community-payloads/actions/workflows/validate.yml/badge.svg?branch=main" alt="Catalog validation and publishing"></a>
   <a href="schema.json"><img src="https://img.shields.io/badge/Catalog-format_v1-BE715C?style=flat-square" alt="Catalog format v1"></a>
@@ -10,31 +10,41 @@
 
 ## Available adapters
 
-| Adapter | Version | When to use it |
+| Adapter | Version | Request profile |
 | --- | --- | --- |
-| [Forward VPN](payloads/forward-vpn.json) | `1.0.0` | Import a Forward VPN subscription using the Happ 3.8.0 Android request profile. |
-| [Happ for Android](payloads/happ-android.json) | `1.0.1` | Try the default Happ 3.8.0 Android request profile with a compatible subscription. |
+| [Forward VPN](payloads/forward-vpn.json) | `1.0.0` | Forward VPN subscription compatibility using the Happ 3.8.0 Android user agent. |
+| [Happ for Android](payloads/happ-android.json) | `1.0.1` | General Happ 3.8.0 Android request profile for compatible subscriptions. |
 
-Both entries declare the `happ` scheme. In MonetBox, the import form lets you choose the adapter for a plain `happ://add/` link. Happ’s encrypted links are unsupported.
+Both adapters declare the `happ` scheme. MonetBox can offer an adapter choice when opening a plain `happ://add/` subscription link. Happ's proprietary encrypted links are unsupported. An adapter is a request profile, not a VPN provider; installation does not grant access to a subscription or guarantee provider compatibility.
 
 ## Use an adapter in MonetBox
 
-1. Open **Adapters** and select an entry. Use **Update catalog** to retrieve the latest published bundle. The built-in catalog is available offline.
-2. Tap **Use this adapter** and paste the subscription URL supplied by your provider.
-3. Review the selected adapter and confirm the import. For device headers, you can review or import the profile in the app’s device identity settings.
+1. Install [MonetBox](https://github.com/quiitar/MonetBox/releases) and open **Settings → Community adapters**. You can also choose **Community adapters** from the server import menu.
+2. Select **Update** (or **Update catalog** in the import form) to retrieve the latest published catalog. The included snapshot works offline; a failed refresh does not replace the last valid catalog.
+3. Open an adapter and tap **Use this adapter**. Enter the subscription URL provided to you by your service, review the selection and confirm the import.
+4. If a saved subscription explicitly reports Happ-only support and MonetBox offers the Happ adapter, review the offer, save it and refresh the **same subscription**. Do not duplicate the source just to retry. The suggestion is not a guarantee that the provider will accept the request.
 
-## What an adapter controls
+You can review, copy or import your device identity in **Settings → Device profile (HWID)**. Check the **Send HWID** setting and the request headers before importing a subscription. Use only subscriptions you are authorized to access.
 
-An adapter is declarative JSON. It can set headers from a list of five allowed subscription request headers and declare deeplink schemes. The subscription address comes from the user. Adapters cannot run code, apply network settings, or change node credentials. Catalog format v1 imports all valid servers independently of their names.
+## What an adapter can (and cannot) do
+
+Each adapter is declarative JSON. It specifies up to five allowlisted subscription request headers and recognized link schemes. The subscription address always comes from the user. An adapter cannot execute code, change node credentials, apply network settings or supply a different subscription address. Format v1 does not let an adapter filter servers by name; the client’s own import rules and limits still apply.
+
+The placeholders and compatibility rules are documented in [Contributing](CONTRIBUTING.md). Never post a private subscription URL, token, actual HWID, private key or unredacted log in an issue or pull request.
 
 ## Repository map
 
 | Path | Purpose |
 | --- | --- |
 | [`payloads/`](payloads/) | Editable adapter sources |
-| [`schema.json`](schema.json) | JSON Schema for catalog format v1 adapters |
+| [`schema.json`](schema.json) | JSON Schema for format v1 |
 | [`scripts/validate.py`](scripts/validate.py) | Validates the schema and source adapters |
-| [`scripts/build_index.py`](scripts/build_index.py) | Builds a deterministic bundle with full adapter objects |
+| [`scripts/build_index.py`](scripts/build_index.py) | Builds the deterministic, self-contained catalog |
+| [`tests/`](tests/) | Offline documentation and language-link checks |
 | [`dist/bundle.json`](https://github.com/quiitar/community-payloads/blob/dist/bundle.json) | Published catalog consumed by MonetBox |
 
-CI validates source files on pull requests. After a change reaches `main`, CI publishes the complete `bundle.json` to `dist`. See the [contribution guide](CONTRIBUTING.md) for header templates and validation commands.
+CI validates contributions before publishing. On `main`, it builds `bundle.json` and publishes it to the generated `dist` branch if its contents have changed. Do not edit `dist` manually. GitHub raw is the primary download; jsDelivr is a fallback mirror and may temporarily lag.
+
+## Credits
+
+Adapter authors are identified in the source JSON. Forward VPN and Happ are named only to identify compatibility profiles; this community project is not an official integration or endorsement by those providers. MonetBox's upstream credits and licensing are documented in the [main project](https://github.com/quiitar/MonetBox).

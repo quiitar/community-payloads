@@ -1,0 +1,30 @@
+name: Запросить адаптер
+description: Запрос поддержки провайдера подписки или профиля клиента.
+title: "[Adapter] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Этот issue публичный. Описывайте формат подписки на вымышленных данных.
+        Об уязвимостях сообщайте по [политике безопасности MonetBox](https://github.com/quiitar/MonetBox/security/policy).
+  - type: input
+    id: provider
+    attributes:
+      label: Провайдер или клиент
+      description: Если известна версия клиента, укажите её.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Ожидаемое поведение импорта
+      description: Опишите схему ссылки, формат ответа или необходимые имена заголовков. Если уже пробовали MonetBox, расскажите, что происходит сейчас.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Публичный отчёт
+      options:
+        - label: В отчёте нет приватных URL подписок, токенов доступа, идентификаторов устройств и приватных логов.
+          required: true

@@ -1,0 +1,30 @@
+name: Request an adapter
+description: Request support for a subscription provider or client profile.
+title: "[Adapter] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Describe the subscription format using dummy data.
+        For vulnerabilities, use the [MonetBox security policy](https://github.com/quiitar/MonetBox/security/policy).
+  - type: input
+    id: provider
+    attributes:
+      label: Provider or client
+      description: Include the client version if known.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected import behavior
+      description: Describe the link scheme, response format, or required header names. Include what happens in MonetBox today if you have tried it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public report
+      options:
+        - label: I removed subscription URLs, access tokens, device IDs, and private logs.
+          required: true

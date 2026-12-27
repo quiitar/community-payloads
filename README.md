@@ -1,41 +1,40 @@
-# community-payloads
+<h1 align="center"><img src="docs/branding/readme-cover.png" width="100%" alt="Community Payloads"></h1>
 
-Community-maintained subscription adapters for [MonetBox](https://github.com/quiitar/MonetBox). Each adapter describes HTTP
-headers and the deeplink schemes it can handle. An adapter cannot set a subscription
-URL, run code, filter servers by name, or apply network settings.
+<p align="center"><strong>Community-maintained subscription adapters for <a href="https://github.com/quiitar/MonetBox">MonetBox</a>.</strong></p>
+<p align="center"><strong>English</strong> · <a href="README.ru.md">Русский</a></p>
+<p align="center">
+  <a href="https://github.com/quiitar/community-payloads/actions/workflows/validate.yml"><img src="https://github.com/quiitar/community-payloads/actions/workflows/validate.yml/badge.svg?branch=main" alt="Catalog validation and publishing"></a>
+  <a href="schema.json"><img src="https://img.shields.io/badge/Catalog-format_v1-BE715C?style=flat-square" alt="Catalog format v1"></a>
+</p>
+<p align="center"><strong><a href="https://raw.githubusercontent.com/quiitar/community-payloads/dist/bundle.json">Download bundle.json</a></strong> · <a href="https://cdn.jsdelivr.net/gh/quiitar/community-payloads@dist/bundle.json">jsDelivr mirror</a> · <a href="CONTRIBUTING.md">Contribute an adapter</a> · <a href="https://github.com/quiitar/community-payloads/issues/new?template=adapter_request.yml">Request an adapter</a></p>
+
+## Available adapters
+
+| Adapter | Version | When to use it |
+| --- | --- | --- |
+| [Forward VPN](payloads/forward-vpn.json) | `1.0.0` | Import a Forward VPN subscription using the Happ 3.8.0 Android request profile. |
+| [Happ for Android](payloads/happ-android.json) | `1.0.1` | Try the default Happ 3.8.0 Android request profile with a compatible subscription. |
+
+Both entries declare the `happ` scheme. In MonetBox, the import form lets you choose the adapter for a plain `happ://add/` link. Happ’s encrypted links are unsupported.
+
+## Use an adapter in MonetBox
+
+1. Open **Adapters** and select an entry. Use **Update catalog** to retrieve the latest published bundle. The built-in catalog is available offline.
+2. Tap **Use this adapter** and paste the subscription URL supplied by your provider.
+3. Review the selected adapter and confirm the import. For device headers, you can review or import the profile in the app’s device identity settings.
+
+## What an adapter controls
+
+An adapter is declarative JSON. It can set headers from a list of five allowed subscription request headers and declare deeplink schemes. The subscription address comes from the user. Adapters cannot run code, apply network settings, or change node credentials. Catalog format v1 imports all valid servers independently of their names.
+
+## Repository map
 
 | Path | Purpose |
 | --- | --- |
-| `schema.json` | JSON Schema 2020-12 for adapter format v1 |
-| `payloads/<id>.json` | One adapter per file, with an ID matching its filename |
-| `scripts/validate.py` | Validates the schema and source adapters |
-| `scripts/build_index.py` | Builds a deterministic catalog with full adapters |
+| [`payloads/`](payloads/) | Editable adapter sources |
+| [`schema.json`](schema.json) | JSON Schema for catalog format v1 adapters |
+| [`scripts/validate.py`](scripts/validate.py) | Validates the schema and source adapters |
+| [`scripts/build_index.py`](scripts/build_index.py) | Builds a deterministic bundle with full adapter objects |
+| [`dist/bundle.json`](https://github.com/quiitar/community-payloads/blob/dist/bundle.json) | Published catalog consumed by MonetBox |
 
-## Catalog
-
-After a change reaches `main`, CI publishes `bundle.json` to the `dist` branch.
-It contains `schema_version` and a `payloads` array with the full adapter objects.
-The app can fetch it in one request. Authors submit changes to the source files.
-
-- [GitHub download](https://raw.githubusercontent.com/quiitar/community-payloads/dist/bundle.json)
-- [jsDelivr mirror](https://cdn.jsdelivr.net/gh/quiitar/community-payloads@dist/bundle.json)
-
-## Request headers
-
-Templates are limited to `User-Agent`, `x-hwid`, `x-device-os`, `x-ver-os`,
-and `x-device-model`. The available placeholders are
-`{{app_version}}`, `{{app_build}}`, `{{device_model}}`, `{{device_os}}`,
-`{{ver_os}}`, `{{android_ver}}`, `{{locale}}`, `{{timezone}}`,
-`{{hwid_md5_32}}`, and `{{hwid_uuid}}`.
-
-Both HWID placeholders return the stored identifier verbatim. Version 1 requires
-`parser.exclude_name_regex` to be null, so valid servers are imported independently
-of their names. The optional `dpi_preset_ref` field is legacy metadata.
-
-## Local validation
-
-```bash
-python3 -m pip install jsonschema==4.23.0
-python3 scripts/validate.py
-python3 scripts/build_index.py
-```
+CI validates source files on pull requests. After a change reaches `main`, CI publishes the complete `bundle.json` to `dist`. See the [contribution guide](CONTRIBUTING.md) for header templates and validation commands.

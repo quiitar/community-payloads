@@ -1,14 +1,13 @@
-## Summary
+## Adapter and compatibility
 
-<!-- What payload is added or updated, and which client/version it imitates. -->
+<!-- Share the adapter ID, the compatible client and version, and what changed. Use dummy data. -->
 
-## Checklist
+## Verification
 
-- [ ] All JSON files in `payloads/` are valid and pass validation against `schema.json`.
-- [ ] `id` is unique and stable; the file is named `<id>.json`.
-- [ ] Only declarative fields are used: no executable code, scripts, URLs, or subscription-target overrides.
-- [ ] Header values use only static text and whitelisted placeholders (for example `{{hwid_md5_32}}`).
-- [ ] `parser.exclude_name_regex` is valid (or `null`) and was tested against sample names.
-- [ ] `dpi_preset_ref` references an existing built-in preset identifier, not a URL or path.
-- [ ] No secrets, tokens, or private user data are included.
-- [ ] `version` was bumped for changes to an existing payload.
+- [ ] `python3 scripts/validate.py` passes.
+- [ ] The adapter ID matches the filename. An existing adapter keeps its ID and has a new version.
+- [ ] Request headers use allowed names and placeholder values.
+- [ ] `parser.exclude_name_regex` is `null`.
+- [ ] The change contains no subscription URLs, credentials, actual HWIDs, or generated bundle.
+
+<!-- See CONTRIBUTING.md for the format and validation commands. -->

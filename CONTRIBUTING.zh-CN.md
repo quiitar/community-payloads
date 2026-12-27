@@ -6,6 +6,8 @@
 
 ## 提交适配器
 
+请仅提交你有权按 [AGPL-3.0-only](LICENSE) 分发的材料。
+
 1. 在[目录](README.zh-CN.md)中检查是否已有所需的适配器。可以参考 [Forward VPN](payloads/forward-vpn.json) 示例，同时遵循 [Schema](schema.json)。
 2. 使用 3–64 个字符的稳定小写 ID：首字符为英文字母或数字，后续允许英文字母、数字、点、下划线或连字符。将源文件命名为 `payloads/<id>.json`。订阅会保存所选适配器的 ID，因此未经迁移协调，请勿重命名或删除已发布的适配器。
 3. 在 Pull Request 中说明兼容的客户端及版本、适配器作者或维护者、支持的链接协议，以及预期的请求头行为。保留 `schema_version: 1`。版本使用 `MAJOR.MINOR.PATCH` 格式；已发布适配器的内容发生实质性变化时应提高版本，仅修改文档或 JSON 格式时无需提高版本。

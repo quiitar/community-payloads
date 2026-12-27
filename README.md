@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://github.com/quiitar/community-payloads/actions/workflows/validate.yml"><img src="https://github.com/quiitar/community-payloads/actions/workflows/validate.yml/badge.svg?branch=main" alt="Catalog validation and publishing"></a>
   <a href="schema.json"><img src="https://img.shields.io/badge/Catalog-format_v1-BE715C?style=flat-square" alt="Catalog format v1"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0--only-925A47?style=flat-square" alt="AGPL-3.0-only"></a>
 </p>
 <p align="center"><strong><a href="https://raw.githubusercontent.com/quiitar/community-payloads/dist/bundle.json">Download bundle.json</a></strong> · <a href="https://cdn.jsdelivr.net/gh/quiitar/community-payloads@dist/bundle.json">jsDelivr mirror</a> · <a href="CONTRIBUTING.md">Contribute an adapter</a> · <a href="https://github.com/quiitar/community-payloads/issues/new?template=adapter_request.yml">Request an adapter</a></p>
 
@@ -45,6 +46,16 @@ The placeholders and compatibility rules are documented in [Contributing](CONTRI
 
 CI validates contributions before publishing. On `main`, it builds `bundle.json` and publishes it to the generated `dist` branch if its contents have changed. Do not edit `dist` manually. GitHub raw is the primary download; jsDelivr is a fallback mirror and may temporarily lag.
 
+## MonetBox projects
+
+| Project | What you’ll find |
+| --- | --- |
+| [MonetBox](https://github.com/quiitar/MonetBox) | Android client and stable APK releases. |
+| **Community Payloads** | Subscription request adapters and the published catalog. |
+| [Community Themes](https://github.com/quiitar/community-themes) | Preview gallery and specification for portable appearance profiles. |
+
 ## Credits
 
 Adapter authors are identified in the source JSON. Forward VPN and Happ are named only to identify compatibility profiles; this community project is not an official integration or endorsement by those providers. MonetBox's upstream credits and licensing are documented in the [main project](https://github.com/quiitar/MonetBox).
+
+The source files, catalog, tooling, and documentation in this repository are distributed under [AGPL-3.0-only](LICENSE).

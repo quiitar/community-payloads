@@ -36,7 +36,7 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install --disable-pip-version-check jsonschema==4.23.0
       - run: python scripts/build_index.py
-      - name: Publish bundle.json to dist
+      - name: Publish bundle.json and license to dist
         run: |
           set -euo pipefail
           main_ref=$(git ls-remote --heads origin refs/heads/main)
@@ -45,7 +45,8 @@ jobs:
           fi
 
           bundle_blob=$(git hash-object -w bundle.json)
-          bundle_tree=$(printf '100644 blob %s\tbundle.json\n' "$bundle_blob" | git mktree)
+          license_blob=$(git hash-object -w LICENSE)
+          bundle_tree=$(printf '100644 blob %s\tLICENSE\n100644 blob %s\tbundle.json\n' "$license_blob" "$bundle_blob" | git mktree)
           dist_ref=$(git ls-remote --heads origin refs/heads/dist)
           parent=()
           if [[ -n "$dist_ref" ]]; then

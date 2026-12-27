@@ -8,6 +8,8 @@ English: Share the adapter ID, compatible client/version, and what changed. Use 
 
 ## Verification · Проверка · 验证
 
+- [ ] I can distribute the submitted material under [AGPL-3.0-only](../LICENSE). / У меня есть право распространять материалы по AGPL-3.0-only. / 我有权按 AGPL-3.0-only 分发投稿材料。
+
 - [ ] `python3 scripts/validate.py`, `python3 -m unittest discover -s tests`, `python3 scripts/build_index.py` pass / проходят / 均通过。
 - [ ] Existing adapter ID is retained; the version increases for a semantic change. / ID существующего адаптера сохраняется, версия повышается при содержательном изменении. / 保留现有适配器 ID，实质性变更时提高版本。
 - [ ] Only allowlisted headers and placeholders are used. / Используются только разрешённые заголовки и плейсхолдеры. / 仅使用允许的请求头及占位符。

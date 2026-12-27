@@ -6,6 +6,8 @@
 
 ## Submit an adapter
 
+Submit materials you have permission to distribute under [AGPL-3.0-only](LICENSE).
+
 1. Check the [catalog](README.md) for an existing adapter. Use [Forward VPN](payloads/forward-vpn.json) as a small example and follow the [schema](schema.json).
 2. Keep a stable lowercase ASCII ID of 3–64 characters: the first must be a letter or digit, followed by letters, digits, dots, underscores or hyphens. Name the source `payloads/<id>.json`. Subscriptions store the selected ID, so don't rename or remove a published adapter without coordinating a migration.
 3. Include the compatible client and version, adapter author or maintainer, recognized link schemes, and intended header behavior in your pull request. Keep `schema_version: 1`. Use a `MAJOR.MINOR.PATCH` version; increase it for a semantic change to a published adapter, not a documentation-only edit or JSON reformatting.

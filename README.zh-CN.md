@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://github.com/quiitar/community-payloads/actions/workflows/validate.yml"><img src="https://github.com/quiitar/community-payloads/actions/workflows/validate.yml/badge.svg?branch=main" alt="目录验证与发布状态"></a>
   <a href="schema.json"><img src="https://img.shields.io/badge/Catalog-format_v1-BE715C?style=flat-square" alt="目录格式 v1"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0--only-925A47?style=flat-square" alt="AGPL-3.0-only"></a>
 </p>
 <p align="center"><strong><a href="https://raw.githubusercontent.com/quiitar/community-payloads/dist/bundle.json">下载 bundle.json</a></strong> · <a href="https://cdn.jsdelivr.net/gh/quiitar/community-payloads@dist/bundle.json">jsDelivr 镜像</a> · <a href="CONTRIBUTING.zh-CN.md">贡献适配器</a> · <a href="https://github.com/quiitar/community-payloads/issues/new?template=adapter_request.zh-CN.yml">申请适配器</a></p>
 
@@ -45,6 +46,16 @@
 
 CI 会在发布前验证贡献内容。在 `main` 分支上，CI 生成 `bundle.json`，并在内容发生变化时发布到自动生成的 `dist` 分支。请勿手动编辑 `dist`。GitHub raw 为主要下载源，jsDelivr 为备用镜像，镜像内容可能暂时滞后。
 
+## MonetBox 项目
+
+| 项目 | 内容 |
+| --- | --- |
+| [MonetBox](https://github.com/quiitar/MonetBox) | Android 客户端与稳定版 APK。 |
+| **Community Payloads** | 订阅请求适配器与已发布的目录。 |
+| [Community Themes](https://github.com/quiitar/community-themes) | 外观配置画廊与便携主题格式预览。 |
+
 ## 致谢
 
 适配器作者标注在源 JSON 文件中。Forward VPN 和 Happ 的名称仅用于标识兼容性请求配置；此社区项目并非这些服务商的官方集成，也不代表其认可。MonetBox 的上游项目致谢和许可信息请参阅[主项目仓库](https://github.com/quiitar/MonetBox)。
+
+适配器源文件、目录、工具和文档采用 [AGPL-3.0-only](LICENSE)。

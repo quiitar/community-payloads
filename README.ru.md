@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://github.com/quiitar/community-payloads/actions/workflows/validate.yml"><img src="https://github.com/quiitar/community-payloads/actions/workflows/validate.yml/badge.svg?branch=main" alt="Проверка и публикация каталога"></a>
   <a href="schema.json"><img src="https://img.shields.io/badge/Catalog-format_v1-BE715C?style=flat-square" alt="Формат каталога v1"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0--only-925A47?style=flat-square" alt="AGPL-3.0-only"></a>
 </p>
 <p align="center"><strong><a href="https://raw.githubusercontent.com/quiitar/community-payloads/dist/bundle.json">Скачать bundle.json</a></strong> · <a href="https://cdn.jsdelivr.net/gh/quiitar/community-payloads@dist/bundle.json">Зеркало jsDelivr</a> · <a href="CONTRIBUTING.ru.md">Предложить адаптер</a> · <a href="https://github.com/quiitar/community-payloads/issues/new?template=adapter_request.ru.yml">Запросить адаптер</a></p>
 
@@ -45,6 +46,16 @@
 
 CI проверяет изменения перед публикацией. На ветке `main` он собирает `bundle.json` и публикует его в автоматически формируемой ветке `dist`, если содержимое изменилось. Не редактируйте `dist` вручную. Основной источник — GitHub raw; резервное зеркало jsDelivr может временно отставать.
 
+## Проекты MonetBox
+
+| Проект | Что внутри |
+| --- | --- |
+| [MonetBox](https://github.com/quiitar/MonetBox) | Клиент для Android и стабильные APK. |
+| **Community Payloads** | Адаптеры HTTP-запросов к подпискам и опубликованный каталог. |
+| [Community Themes](https://github.com/quiitar/community-themes) | Галерея примеров и предварительная спецификация переносимых профилей оформления. |
+
 ## Авторы и благодарности
 
 Авторы адаптеров указаны в исходных JSON-файлах. Названия Forward VPN и Happ обозначают профили совместимости; каталог сообщества не является официальной интеграцией или одобрением этих провайдеров. Сведения об авторах и лицензировании проекта MonetBox доступны в [основном репозитории](https://github.com/quiitar/MonetBox).
+
+Исходники адаптеров, каталог, инструменты и документация распространяются по [AGPL-3.0-only](LICENSE).

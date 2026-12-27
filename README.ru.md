@@ -9,6 +9,11 @@
 </p>
 <p align="center"><strong><a href="https://raw.githubusercontent.com/quiitar/community-payloads/dist/bundle.json">Скачать bundle.json</a></strong> · <a href="https://cdn.jsdelivr.net/gh/quiitar/community-payloads@dist/bundle.json">Зеркало jsDelivr</a> · <a href="CONTRIBUTING.ru.md">Предложить адаптер</a> · <a href="https://github.com/quiitar/community-payloads/issues/new?template=adapter_request.ru.yml">Запросить адаптер</a></p>
 
+## Какой каталог нужен?
+
+- **Community Payloads** (`bundle.json`) — опубликованный каталог адаптеров запросов к подпискам. Он используется при импорте подписок и на экране адаптеров сообщества.
+- **[Community Themes](https://github.com/quiitar/community-themes)** (`.monettheme`) — отдельный проект профилей оформления, пока с предварительным форматом v1. Файлы тем не являются ссылками подписок, каталогами адаптеров или сетевыми настройками. В [руководстве по студии тем](https://github.com/quiitar/MonetBox/blob/main/docs/THEME_STUDIO.ru.md) описан редактор оформления, ещё не вышедший в стабильной версии.
+
 ## Доступные адаптеры
 
 | Адаптер | Версия | Профиль запроса |

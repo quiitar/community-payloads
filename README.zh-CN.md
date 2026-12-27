@@ -9,6 +9,11 @@
 </p>
 <p align="center"><strong><a href="https://raw.githubusercontent.com/quiitar/community-payloads/dist/bundle.json">下载 bundle.json</a></strong> · <a href="https://cdn.jsdelivr.net/gh/quiitar/community-payloads@dist/bundle.json">jsDelivr 镜像</a> · <a href="CONTRIBUTING.zh-CN.md">贡献适配器</a> · <a href="https://github.com/quiitar/community-payloads/issues/new?template=adapter_request.zh-CN.yml">申请适配器</a></p>
 
+## 我需要哪个目录？
+
+- **Community Payloads**（`bundle.json`）是已发布的订阅请求适配器目录，用于订阅导入和社区适配器页面。
+- **[Community Themes](https://github.com/quiitar/community-themes)**（`.monettheme`）是独立的外观配置项目，目前仅为 v1 格式预览。主题文件并非订阅链接、适配器目录或网络设置。[主题工作室开发指南](https://github.com/quiitar/MonetBox/blob/main/docs/THEME_STUDIO.zh-CN.md)介绍尚未在稳定版发布的外观编辑器。
+
 ## 可用适配器
 
 | 适配器 | 版本 | 请求配置 |

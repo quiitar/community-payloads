@@ -9,6 +9,11 @@
 </p>
 <p align="center"><strong><a href="https://raw.githubusercontent.com/quiitar/community-payloads/dist/bundle.json">Download bundle.json</a></strong> · <a href="https://cdn.jsdelivr.net/gh/quiitar/community-payloads@dist/bundle.json">jsDelivr mirror</a> · <a href="CONTRIBUTING.md">Contribute an adapter</a> · <a href="https://github.com/quiitar/community-payloads/issues/new?template=adapter_request.yml">Request an adapter</a></p>
 
+## Which catalog do I need?
+
+- **Community Payloads** (`bundle.json`) is the published catalog of subscription request adapters. It is used in the subscription import and community adapter screens.
+- **[Community Themes](https://github.com/quiitar/community-themes)** (`.monettheme`) is a separate project for appearance profiles, currently a v1 format preview. Theme files are not subscription links, adapter bundles or network settings. The [Theme Studio development guide](https://github.com/quiitar/MonetBox/blob/main/docs/THEME_STUDIO.md) describes the unreleased appearance editor.
+
 ## Available adapters
 
 | Adapter | Version | Request profile |
